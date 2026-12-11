@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://chtkw1os13k8e"]
+
+[ext_resource type="PackedScene" uid="uid://5kk1ar58dcji" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dansw1upm88wf" path="res://scenes/checkpoints/checkpoint.tscn" id="2_checkpoint"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(256, 60)
+
+[node name="CheckpointLevel" type="Node2D"]
+position = Vector2(32, 69)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(128, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-128, -30, 128, -30, 128, 30, -128, 30)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("2_checkpoint")]
+position = Vector2(96, -8)
+
+[node name="Checkpoint2" parent="." instance=ExtResource("2_checkpoint")]
+position = Vector2(200, -8)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(24, -20)

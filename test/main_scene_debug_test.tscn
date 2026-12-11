@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main/main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://test/test_main_scene_debug.gd" id="2_driver"]
+
+[node name="MainSceneDebugTest" type="Node2D"]
+
+[node name="Main" parent="." instance=ExtResource("1_main")]
+
+[node name="TestDriver" type="Node" parent="."]
+script = ExtResource("2_driver")

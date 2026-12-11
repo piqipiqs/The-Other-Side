@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqdh1oqd4f7gn"]
+
+[ext_resource type="PackedScene" uid="uid://epo2a0o4hu13" path="res://scenes/levels/level_01_scaled.tscn" id="1_level"]
+[ext_resource type="Script" uid="uid://bm2ak8fhks4gb" path="res://scripts/systems/dimension_manager.gd" id="2_manager"]
+[ext_resource type="Script" uid="uid://dktswwmrnpd8u" path="res://scripts/systems/game_manager.gd" id="3_game"]
+[ext_resource type="PackedScene" path="res://scenes/main/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" uid="uid://xafkfp2ys7s3" path="res://scenes/main/victory_screen.tscn" id="5_victory"]
+
+[node name="Level01ScaledManual" type="Node2D"]
+script = ExtResource("3_game")
+level_scene = ExtResource("1_level")
+
+[node name="DimensionManager" type="Node" parent="."]
+script = ExtResource("2_manager")
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("5_victory")]

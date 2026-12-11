@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/platforms/dimension_platform_textured.gd" id="1_platform"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_01/dimension_platform_blue_32x8.png" id="2_blue"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_01/dimension_platform_purple_32x8.png" id="3_purple"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(32, 8)
+
+[node name="DimensionPlatform" type="StaticBody2D"]
+script = ExtResource("1_platform")
+blue_texture = ExtResource("2_blue")
+purple_texture = ExtResource("3_purple")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.3, 0.55, 0.95, 1)
+polygon = PackedVector2Array(-16, -4, 16, -4, 16, 4, -16, 4)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_blue")

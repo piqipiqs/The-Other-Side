@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoints/checkpoint_l2.gd" id="1_checkpoint_l2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_02/l2_checkpoint_inactive_20x32.png" id="2_inactive"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_02/l2_checkpoint_active_20x32.png" id="3_active"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(20, 28)
+
+[node name="Checkpoint" type="Area2D"]
+script = ExtResource("1_checkpoint_l2")
+inactive_texture = ExtResource("2_inactive")
+active_texture = ExtResource("3_active")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_detect")
+
+[node name="Flag" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.45, 0.45, 0.5, 1)
+polygon = PackedVector2Array(-2, 8, 2, 8, 2, -16, -2, -16)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_inactive")
+texture_filter = 1
+position = Vector2(-10, -24)
+centered = false

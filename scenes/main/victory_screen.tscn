@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://xafkfp2ys7s3"]
+
+[ext_resource type="Script" uid="uid://ct37w10q6g23s" path="res://scripts/systems/victory_screen.gd" id="1_victory"]
+
+[node name="VictoryScreen" type="CanvasLayer"]
+layer = 21
+script = ExtResource("1_victory")
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Panel"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Panel"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Center/VBox"]
+layout_mode = 2
+text = "LEVEL COMPLETED!"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Panel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"

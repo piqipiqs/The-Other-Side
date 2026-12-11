@@ -1,0 +1,99 @@
+[gd_scene load_steps=16 format=3 uid="uid://cxf1cv3wy8o1e"]
+
+[ext_resource type="Script" uid="uid://by42qvo0sx2eu" path="res://assets/characters/basic_character.gd" id="1_basic_character"]
+[ext_resource type="Texture2D" uid="uid://dh5gd5ddnkiyl" path="res://assets/characters/player_idle_64x64.png" id="2_6osa0"]
+[ext_resource type="Texture2D" uid="uid://b7lpdkut1xjpm" path="res://assets/characters/player_walk_0.png" id="2_walk_0"]
+[ext_resource type="Texture2D" uid="uid://6nycaco8u6jh" path="res://assets/characters/player_idle_left.png" id="3_6gihx"]
+[ext_resource type="Texture2D" uid="uid://wsnqb75rg1vv" path="res://assets/characters/player_walk_1.png" id="3_walk_1"]
+[ext_resource type="Texture2D" uid="uid://csfy2nlfdvlp7" path="res://assets/characters/player_walk_2.png" id="4_walk_2"]
+[ext_resource type="Texture2D" uid="uid://cdnhx68x4q747" path="res://assets/characters/player_walk_3.png" id="5_walk_3"]
+[ext_resource type="Texture2D" uid="uid://d34s7ff6uo5e7" path="res://assets/characters/player_walk_0_left.png" id="6_walk_left_0"]
+[ext_resource type="Texture2D" uid="uid://bpm46xirx31lq" path="res://assets/characters/player_walk_1_left.png" id="7_walk_left_1"]
+[ext_resource type="Texture2D" uid="uid://dg8fovc7jt3o5" path="res://assets/characters/player_walk_2_left.png" id="8_walk_left_2"]
+[ext_resource type="Texture2D" uid="uid://d37uv1uc1c8ye" path="res://assets/characters/player_walk_3_left.png" id="9_walk_left_3"]
+[ext_resource type="Texture2D" uid="uid://dw1x5dlt6klt8" path="res://assets/characters/player_jump_1.png" id="11_jump_1"]
+[ext_resource type="Texture2D" uid="uid://pgi3niig7cvu" path="res://assets/characters/player_jump_1_left.png" id="17_jump_left_1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_walk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6osa0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6gihx")
+}],
+"loop": true,
+"name": &"idle_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_jump_1")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_jump_left_1")
+}],
+"loop": false,
+"name": &"jump_left",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_walk_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_walk_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_walk_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_walk_3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_walk_left_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_walk_left_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_walk_left_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_walk_left_3")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8vf1"]
+size = Vector2(12, 18)
+
+[node name="BasicCharacter" type="CharacterBody2D"]
+script = ExtResource("1_basic_character")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -18)
+sprite_frames = SubResource("SpriteFrames_walk")
+animation = &"idle_left"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_x8vf1")

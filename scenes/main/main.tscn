@@ -1,0 +1,30 @@
+[gd_scene load_steps=10 format=3 uid="uid://br4it1ni0rvhq"]
+
+[ext_resource type="PackedScene" uid="uid://t8u1af53cusv" path="res://scenes/levels/level_01.tscn" id="1_level"]
+[ext_resource type="Script" uid="uid://bm2ak8fhks4gb" path="res://scripts/systems/dimension_manager.gd" id="2_manager"]
+[ext_resource type="Script" uid="uid://dktswwmrnpd8u" path="res://scripts/systems/game_manager.gd" id="3_game"]
+[ext_resource type="PackedScene" path="res://scenes/main/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" uid="uid://xafkfp2ys7s3" path="res://scenes/main/victory_screen.tscn" id="5_victory"]
+[ext_resource type="Script" uid="uid://m3cqbbisplyh" path="res://scripts/audio/level_bgm_player.gd" id="6_bgm"]
+[ext_resource type="AudioStream" uid="uid://bjfbujscyq6wv" path="res://assets/audio/bgm/TOS_Level_1_First_Contact_Medium_High.wav" id="7_bgm_stream"]
+[ext_resource type="PackedScene" uid="uid://crsinv355iugq" path="res://scenes/levels/level_02.tscn" id="8_level2"]
+[ext_resource type="PackedScene" uid="uid://dnrpjsivdn7k0" path="res://scenes/main/main_menu.tscn" id="9_main_menu"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("3_game")
+level_scene = ExtResource("1_level")
+next_level_scene = ExtResource("8_level2")
+
+[node name="DimensionManager" type="Node" parent="."]
+script = ExtResource("2_manager")
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("5_victory")]
+
+[node name="MainMenu" parent="." instance=ExtResource("9_main_menu")]
+
+[node name="LevelBgm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_bgm_stream")
+autoplay = true
+script = ExtResource("6_bgm")

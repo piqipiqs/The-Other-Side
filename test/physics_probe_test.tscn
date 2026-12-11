@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=3 uid="uid://bphysprobe001"]
+
+[ext_resource type="Script" uid="uid://bm2ak8fhks4gb" path="res://scripts/systems/dimension_manager.gd" id="1_manager"]
+[ext_resource type="Script" uid="uid://dktswwmrnpd8u" path="res://scripts/systems/game_manager.gd" id="2_game"]
+[ext_resource type="PackedScene" path="res://scenes/main/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" uid="uid://xafkfp2ys7s3" path="res://scenes/main/victory_screen.tscn" id="5_victory"]
+[ext_resource type="PackedScene" uid="uid://crsinv355iugq" path="res://scenes/levels/level_02.tscn" id="6_level"]
+[ext_resource type="Script" path="res://test/physics_probe.gd" id="7_probe"]
+
+[node name="PhysicsProbeTest" type="Node2D"]
+script = ExtResource("2_game")
+level_scene = ExtResource("6_level")
+
+[node name="DimensionManager" type="Node" parent="."]
+script = ExtResource("1_manager")
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("5_victory")]
+
+[node name="Probe" type="Node" parent="."]
+script = ExtResource("7_probe")

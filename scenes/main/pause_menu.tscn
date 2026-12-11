@@ -1,0 +1,48 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/pause_menu.gd" id="1_menu"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_menu")
+
+[node name="Panel" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Panel"]
+color = Color(0, 0, 0, 0.6)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Center"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Center/VBox"]
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Panel/Center/VBox"]
+unique_name_in_owner = true
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Panel/Center/VBox"]
+unique_name_in_owner = true
+text = "Restart Level"
+
+[node name="MainMenuButton" type="Button" parent="Panel/Center/VBox"]
+unique_name_in_owner = true
+text = "Main Menu"

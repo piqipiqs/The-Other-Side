@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://cbrno8lroa304"]
+
+[ext_resource type="PackedScene" uid="uid://5kk1ar58dcji" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dansw1upm88wf" path="res://scenes/checkpoints/checkpoint.tscn" id="2_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/spike.tscn" id="3_spike"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(512, 60)
+
+[node name="SpikeLevel" type="Node2D"]
+position = Vector2(2, 61)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(256, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-256, -30, 256, -30, 256, 30, -256, 30)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("2_checkpoint")]
+position = Vector2(120, -8)
+
+[node name="PurpleSpikeA" parent="." instance=ExtResource("3_spike")]
+position = Vector2(200, 0)
+
+[node name="PurpleSpikeB" parent="." instance=ExtResource("3_spike")]
+position = Vector2(200, 0)
+
+[node name="BlueSpike" parent="." instance=ExtResource("3_spike")]
+position = Vector2(280, 0)
+kind = 1
+
+[node name="AlwaysSpike" parent="." instance=ExtResource("3_spike")]
+position = Vector2(360, 0)
+kind = 2
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(24, -20)

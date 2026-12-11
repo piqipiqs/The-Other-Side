@@ -1,0 +1,418 @@
+[gd_scene load_steps=20 format=3 uid="uid://t8u1af53cusv"]
+
+[ext_resource type="PackedScene" uid="uid://cxf1cv3wy8o1e" path="res://assets/characters/basic_character.tscn" id="1_character"]
+[ext_resource type="PackedScene" path="res://scenes/platforms/dimension_platform_l1.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/goals/goal_l1.tscn" id="3_goal"]
+[ext_resource type="Script" uid="uid://b4e2f4t7a3255" path="res://scripts/props/dimension_prop.gd" id="4_prop"]
+[ext_resource type="PackedScene" path="res://scenes/platforms/dimension_wall_l1.tscn" id="5_wall"]
+[ext_resource type="Texture2D" uid="uid://cbiqjvvbmdnje" path="res://assets/levels/level_01/experiment_machine_blue.png" id="6_machine_blue"]
+[ext_resource type="Texture2D" uid="uid://mu101b206id6" path="res://assets/levels/level_01/experiment_machine_purple.png" id="7_machine_purple"]
+[ext_resource type="Texture2D" uid="uid://mri212t0p304" path="res://assets/levels/level_01/console_blue.png" id="8_console_blue"]
+[ext_resource type="Texture2D" uid="uid://bpfh35lujg56" path="res://assets/levels/level_01/console_purple.png" id="9_console_purple"]
+[ext_resource type="Texture2D" uid="uid://csr51k35uv6rv" path="res://assets/levels/level_01/pipe_bank_blue.png" id="10_pipe_blue"]
+[ext_resource type="Texture2D" uid="uid://bm2jmhfg4uuyi" path="res://assets/levels/level_01/pipe_bank_purple.png" id="11_pipe_purple"]
+[ext_resource type="Texture2D" uid="uid://cijwreidtoq4a" path="res://assets/levels/level_01/observation_window_blue.png" id="12_window_blue"]
+[ext_resource type="Texture2D" uid="uid://cgt3a8i3361m2" path="res://assets/levels/level_01/observation_window_purple.png" id="13_window_purple"]
+[ext_resource type="Script" uid="uid://m3cqbbisplyh" path="res://scripts/audio/level_bgm_player.gd" id="14_bgm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07lms"]
+size = Vector2(8.5, 125.5)
+
+[sub_resource type="RectangleShape2D" id="rect_260"]
+size = Vector2(260, 60)
+
+[sub_resource type="RectangleShape2D" id="rect_100"]
+size = Vector2(110, 60)
+
+[sub_resource type="RectangleShape2D" id="rect_84"]
+size = Vector2(118, 60)
+
+[sub_resource type="RectangleShape2D" id="rect_56"]
+size = Vector2(56, 60)
+
+[node name="Level01" type="Node2D"]
+position = Vector2(-20, 0)
+
+[node name="LevelBgm" type="AudioStreamPlayer" parent="."]
+script = ExtResource("14_bgm")
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -3
+scale = Vector2(2, 2)
+
+[node name="ChamberBackdrop" type="Polygon2D" parent="Backdrop"]
+color = Color(0.07, 0.12, 0.14, 1)
+polygon = PackedVector2Array(0, -126, 260, -126, 261, -63, 261, 0, 0, 0)
+
+[node name="CorridorBackdrop" type="Polygon2D" parent="Backdrop"]
+color = Color(0.07, 0.09, 0.13, 1)
+polygon = PackedVector2Array(260, -126, 704, -126, 703.5, 59.5, 259, 58.5)
+
+[node name="ObservationBackdrop" type="Polygon2D" parent="Backdrop"]
+color = Color(0.1, 0.07, 0.12, 1)
+polygon = PackedVector2Array(704, -126, 1000, -126, 1000.5, 60.5, 855, 60.5, 705, 60)
+
+[node name="ChamberFloorShadow" type="Polygon2D" parent="Backdrop"]
+color = Color(0.05, 0.08, 0.1, 1)
+polygon = PackedVector2Array(0, -18, 320, -18, 320.5, 52, 161, 51.5, 0, 0)
+
+[node name="CorridorFloorShadow" type="Polygon2D" parent="Backdrop"]
+color = Color(0.05, 0.06, 0.09, 1)
+polygon = PackedVector2Array(320, -18, 704, -18, 704, 0, 320, 0)
+
+[node name="ObservationFloorShadow" type="Polygon2D" parent="Backdrop"]
+color = Color(0.07, 0.05, 0.09, 1)
+polygon = PackedVector2Array(704, -18, 1000, -18, 1000, 0, 704, 0)
+
+[node name="ChamberPanelLine" type="Polygon2D" parent="Backdrop"]
+color = Color(0.1, 0.16, 0.19, 1)
+polygon = PackedVector2Array(10, -96, 310, -96, 310, -94, 10, -94)
+
+[node name="CorridorPanelLine" type="Polygon2D" parent="Backdrop"]
+color = Color(0.1, 0.13, 0.18, 1)
+polygon = PackedVector2Array(330, -96, 694, -96, 694, -94, 330, -94)
+
+[node name="ObservationPanelLine" type="Polygon2D" parent="Backdrop"]
+color = Color(0.13, 0.1, 0.16, 1)
+polygon = PackedVector2Array(714, -96, 990, -96, 990, -94, 714, -94)
+
+[node name="Structure" type="Node2D" parent="."]
+z_index = -2
+scale = Vector2(2, 2)
+
+[node name="Ceiling" type="Polygon2D" parent="Structure"]
+color = Color(0.16, 0.19, 0.23, 1)
+polygon = PackedVector2Array(-8, -126, 1008, -126, 1008, -118, -8, -118)
+
+[node name="CeilingTrim" type="Polygon2D" parent="Structure"]
+color = Color(0.25, 0.3, 0.36, 1)
+polygon = PackedVector2Array(-8, -118, 1008, -118, 1008, -116, -8, -116)
+
+[node name="LeftWall" type="Polygon2D" parent="Structure"]
+color = Color(0.12, 0.15, 0.19, 1)
+polygon = PackedVector2Array(-8, -126, 0, -126, 0, 0, -8, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Structure/LeftWall"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structure/LeftWall/StaticBody2D"]
+position = Vector2(-3.75, -63.75)
+shape = SubResource("RectangleShape2D_07lms")
+
+[node name="RightWall" type="Polygon2D" parent="Structure"]
+color = Color(0.12, 0.15, 0.19, 1)
+polygon = PackedVector2Array(1000, -126, 1008, -126, 1008, 60, 1004, 60, 1000, 60)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Structure/RightWall"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structure/RightWall/StaticBody2D"]
+position = Vector2(1004, -63)
+shape = SubResource("RectangleShape2D_07lms")
+
+[node name="ChamberLight1" type="Polygon2D" parent="Structure"]
+color = Color(0.55, 0.85, 0.95, 1)
+polygon = PackedVector2Array(58, -121, 78, -121, 78, -118, 58, -118)
+
+[node name="ChamberLight2" type="Polygon2D" parent="Structure"]
+color = Color(0.55, 0.85, 0.95, 1)
+polygon = PackedVector2Array(178, -121, 198, -121, 198, -118, 178, -118)
+
+[node name="ChamberLight3" type="Polygon2D" parent="Structure"]
+color = Color(0.55, 0.85, 0.95, 1)
+polygon = PackedVector2Array(278, -121, 298, -121, 298, -118, 278, -118)
+
+[node name="CorridorLight1" type="Polygon2D" parent="Structure"]
+color = Color(0.7, 0.75, 0.55, 1)
+polygon = PackedVector2Array(368, -121, 388, -121, 388, -118, 368, -118)
+
+[node name="CorridorLight2" type="Polygon2D" parent="Structure"]
+color = Color(0.7, 0.75, 0.55, 1)
+polygon = PackedVector2Array(498, -121, 518, -121, 518, -118, 498, -118)
+
+[node name="CorridorLight3" type="Polygon2D" parent="Structure"]
+color = Color(0.7, 0.75, 0.55, 1)
+polygon = PackedVector2Array(628, -121, 648, -121, 648, -118, 628, -118)
+
+[node name="ObservationLight1" type="Polygon2D" parent="Structure"]
+color = Color(0.65, 0.55, 0.85, 1)
+polygon = PackedVector2Array(738, -121, 758, -121, 758, -118, 738, -118)
+
+[node name="ObservationLight2" type="Polygon2D" parent="Structure"]
+color = Color(0.65, 0.55, 0.85, 1)
+polygon = PackedVector2Array(848, -121, 868, -121, 868, -118, 848, -118)
+
+[node name="ObservationLight3" type="Polygon2D" parent="Structure"]
+color = Color(0.65, 0.55, 0.85, 1)
+polygon = PackedVector2Array(948, -121, 968, -121, 968, -118, 948, -118)
+
+[node name="ChamberDoor" type="Polygon2D" parent="Structure"]
+position = Vector2(-75, 10)
+color = Color(0.13, 0.16, 0.2, 1)
+polygon = PackedVector2Array(312, -126, 320, -126, 320, -40, 312, -40)
+
+[node name="ChamberDoorLintel" type="Polygon2D" parent="Structure"]
+position = Vector2(-75, 10)
+color = Color(0.26, 0.32, 0.38, 1)
+polygon = PackedVector2Array(310, -46, 322, -46, 322, -40, 310, -40)
+
+[node name="ObservationDoor" type="Polygon2D" parent="Structure"]
+color = Color(0.13, 0.16, 0.2, 1)
+polygon = PackedVector2Array(696, -126, 704, -126, 704, -40, 696, -40)
+
+[node name="ObservationDoorLintel" type="Polygon2D" parent="Structure"]
+color = Color(0.26, 0.32, 0.38, 1)
+polygon = PackedVector2Array(694, -46, 706, -46, 706, -40, 694, -40)
+
+[node name="CorridorPipe" type="Polygon2D" parent="Structure"]
+color = Color(0.24, 0.3, 0.36, 1)
+polygon = PackedVector2Array(330, -110, 690, -110, 690, -106, 330, -106)
+
+[node name="CorridorPipeJoint1" type="Polygon2D" parent="Structure"]
+color = Color(0.35, 0.42, 0.48, 1)
+polygon = PackedVector2Array(358, -113, 366, -113, 366, -103, 358, -103)
+
+[node name="CorridorPipeJoint2" type="Polygon2D" parent="Structure"]
+color = Color(0.35, 0.42, 0.48, 1)
+polygon = PackedVector2Array(498, -113, 506, -113, 506, -103, 498, -103)
+
+[node name="CorridorPipeJoint3" type="Polygon2D" parent="Structure"]
+color = Color(0.35, 0.42, 0.48, 1)
+polygon = PackedVector2Array(638, -113, 646, -113, 646, -103, 638, -103)
+
+[node name="ObservationPipe" type="Polygon2D" parent="Structure"]
+color = Color(0.24, 0.3, 0.36, 1)
+polygon = PackedVector2Array(714, -108, 880, -108, 880, -104, 714, -104)
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+
+[node name="ExperimentMachine" type="Node2D" parent="Props"]
+position = Vector2(130, 0)
+script = ExtResource("4_prop")
+
+[node name="BlueVisual" type="Node2D" parent="Props/ExperimentMachine"]
+
+[node name="Texture" type="Sprite2D" parent="Props/ExperimentMachine/BlueVisual"]
+texture_filter = 1
+position = Vector2(-40, -60)
+texture = ExtResource("6_machine_blue")
+centered = false
+
+[node name="PurpleVisual" type="Node2D" parent="Props/ExperimentMachine"]
+visible = false
+
+[node name="Texture" type="Sprite2D" parent="Props/ExperimentMachine/PurpleVisual"]
+texture_filter = 1
+position = Vector2(-40, -60)
+texture = ExtResource("7_machine_purple")
+centered = false
+
+[node name="CorridorConsole1" type="Node2D" parent="Props"]
+position = Vector2(370, 0)
+script = ExtResource("4_prop")
+
+[node name="BlueVisual" type="Node2D" parent="Props/CorridorConsole1"]
+
+[node name="Texture" type="Sprite2D" parent="Props/CorridorConsole1/BlueVisual"]
+texture_filter = 1
+position = Vector2(-22, -32)
+texture = ExtResource("8_console_blue")
+centered = false
+
+[node name="PurpleVisual" type="Node2D" parent="Props/CorridorConsole1"]
+visible = false
+
+[node name="Texture" type="Sprite2D" parent="Props/CorridorConsole1/PurpleVisual"]
+texture_filter = 1
+position = Vector2(-22, -32)
+texture = ExtResource("9_console_purple")
+centered = false
+
+[node name="CorridorConsole2" type="Node2D" parent="Props"]
+position = Vector2(610, 0)
+script = ExtResource("4_prop")
+
+[node name="BlueVisual" type="Node2D" parent="Props/CorridorConsole2"]
+
+[node name="Texture" type="Sprite2D" parent="Props/CorridorConsole2/BlueVisual"]
+texture_filter = 1
+position = Vector2(-22, -32)
+texture = ExtResource("8_console_blue")
+centered = false
+
+[node name="PurpleVisual" type="Node2D" parent="Props/CorridorConsole2"]
+visible = false
+
+[node name="Texture" type="Sprite2D" parent="Props/CorridorConsole2/PurpleVisual"]
+texture_filter = 1
+position = Vector2(-22, -32)
+texture = ExtResource("9_console_purple")
+centered = false
+
+[node name="PipeBank" type="Node2D" parent="Props"]
+position = Vector2(675, 0)
+script = ExtResource("4_prop")
+
+[node name="BlueVisual" type="Node2D" parent="Props/PipeBank"]
+
+[node name="Texture" type="Sprite2D" parent="Props/PipeBank/BlueVisual"]
+texture_filter = 1
+position = Vector2(-14, -82)
+texture = ExtResource("10_pipe_blue")
+centered = false
+
+[node name="PurpleVisual" type="Node2D" parent="Props/PipeBank"]
+visible = false
+
+[node name="Texture" type="Sprite2D" parent="Props/PipeBank/PurpleVisual"]
+texture_filter = 1
+position = Vector2(-14, -82)
+texture = ExtResource("11_pipe_purple")
+centered = false
+
+[node name="ObservationConsole" type="Node2D" parent="Props"]
+position = Vector2(915, 0)
+script = ExtResource("4_prop")
+
+[node name="BlueVisual" type="Node2D" parent="Props/ObservationConsole"]
+
+[node name="Texture" type="Sprite2D" parent="Props/ObservationConsole/BlueVisual"]
+texture_filter = 1
+position = Vector2(-22, -32)
+texture = ExtResource("8_console_blue")
+centered = false
+
+[node name="PurpleVisual" type="Node2D" parent="Props/ObservationConsole"]
+visible = false
+
+[node name="Texture" type="Sprite2D" parent="Props/ObservationConsole/PurpleVisual"]
+texture_filter = 1
+position = Vector2(-22, -32)
+texture = ExtResource("9_console_purple")
+centered = false
+
+[node name="ObservationWindow" type="Node2D" parent="Props"]
+position = Vector2(945, -10)
+script = ExtResource("4_prop")
+
+[node name="BlueVisual" type="Node2D" parent="Props/ObservationWindow"]
+
+[node name="Texture" type="Sprite2D" parent="Props/ObservationWindow/BlueVisual"]
+texture_filter = 1
+position = Vector2(-55, -100)
+texture = ExtResource("12_window_blue")
+centered = false
+
+[node name="PurpleVisual" type="Node2D" parent="Props/ObservationWindow"]
+visible = false
+
+[node name="Texture" type="Sprite2D" parent="Props/ObservationWindow/PurpleVisual"]
+texture_filter = 1
+position = Vector2(-55, -100)
+texture = ExtResource("13_window_purple")
+centered = false
+
+[node name="G1" type="StaticBody2D" parent="."]
+position = Vector2(260, 60)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G1"]
+shape = SubResource("rect_260")
+
+[node name="Visual" type="Polygon2D" parent="G1"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-130, -30, 130, -30, 130, 30, -130, 30)
+
+[node name="G2" type="StaticBody2D" parent="."]
+position = Vector2(780, 60)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G2"]
+shape = SubResource("rect_100")
+
+[node name="Visual" type="Polygon2D" parent="G2"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-54.5, -30, 55, -30, 55, -0.5, 55, 30, -55, 28.5, -55, 0)
+
+[node name="DimensionWall" parent="." instance=ExtResource("5_wall")]
+position = Vector2(830, -80)
+scale = Vector2(2, 2)
+
+[node name="G3" type="StaticBody2D" parent="."]
+position = Vector2(1324, 60)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G3"]
+position = Vector2(-17, 0)
+shape = SubResource("rect_84")
+
+[node name="Visual" type="Polygon2D" parent="G3"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-77, -31, 42, -30, 42, 30, -77, 30, -77, 0.163437)
+
+[node name="G4" type="StaticBody2D" parent="."]
+position = Vector2(1464, 60)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G4"]
+shape = SubResource("rect_56")
+
+[node name="Visual" type="Polygon2D" parent="G4"]
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-28, -30, 28, -30, 28, 30, -28, 30)
+
+[node name="G5" type="StaticBody2D" parent="."]
+position = Vector2(1900, 60)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G5"]
+position = Vector2(-5, 0)
+shape = SubResource("rect_100")
+
+[node name="Visual" type="Polygon2D" parent="G5"]
+position = Vector2(-5, 0)
+scale = Vector2(1.1, 1)
+color = Color(0.35, 0.38, 0.45, 1)
+polygon = PackedVector2Array(-50, -30, 49.9999, -30, 49.9999, -0.5, 49.9999, 30, -50, 30)
+
+[node name="A1" parent="." instance=ExtResource("2_platform")]
+position = Vector2(600, -56)
+scale = Vector2(2, 2)
+
+[node name="B1" parent="." instance=ExtResource("2_platform")]
+position = Vector2(960, -56)
+scale = Vector2(2, 2)
+
+[node name="P1" parent="." instance=ExtResource("2_platform")]
+position = Vector2(1070, -112)
+scale = Vector2(2, 2)
+dimension_type = 1
+
+[node name="B2" parent="." instance=ExtResource("2_platform")]
+position = Vector2(1140, -56)
+scale = Vector2(2, 2)
+
+[node name="O1" parent="." instance=ExtResource("2_platform")]
+position = Vector2(1600, -56)
+scale = Vector2(2, 2)
+
+[node name="O2" parent="." instance=ExtResource("2_platform")]
+position = Vector2(1700, -112)
+scale = Vector2(2, 2)
+dimension_type = 1
+
+[node name="Goal" parent="." instance=ExtResource("3_goal")]
+position = Vector2(1880, -16)
+scale = Vector2(2, 2)
+
+[node name="BasicCharacter" parent="." instance=ExtResource("1_character")]
+position = Vector2(48, -40)
+
+[node name="Camera2D" type="Camera2D" parent="BasicCharacter"]
+zoom = Vector2(0.5, 0.5)
+limit_left = -32
+limit_top = -252
+limit_right = 2032
+limit_bottom = -180
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

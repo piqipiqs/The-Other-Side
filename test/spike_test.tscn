@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=3 uid="uid://cccsstncw8u03"]
+
+[ext_resource type="Script" uid="uid://bm2ak8fhks4gb" path="res://scripts/systems/dimension_manager.gd" id="1_manager"]
+[ext_resource type="Script" uid="uid://dktswwmrnpd8u" path="res://scripts/systems/game_manager.gd" id="2_game"]
+[ext_resource type="Script" uid="uid://bvl5k6kf7fdm4" path="res://test/test_spike.gd" id="3_driver"]
+[ext_resource type="PackedScene" path="res://scenes/main/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" uid="uid://xafkfp2ys7s3" path="res://scenes/main/victory_screen.tscn" id="5_victory"]
+[ext_resource type="PackedScene" uid="uid://cbrno8lroa304" path="res://test/spike_level.tscn" id="6_level"]
+
+[node name="SpikeTest" type="Node2D"]
+script = ExtResource("2_game")
+level_scene = ExtResource("6_level")
+
+[node name="DimensionManager" type="Node" parent="."]
+script = ExtResource("1_manager")
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+
+[node name="VictoryScreen" parent="." instance=ExtResource("5_victory")]
+
+[node name="TestDriver" type="Node" parent="."]
+script = ExtResource("3_driver")

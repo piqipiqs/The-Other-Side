@@ -1,0 +1,86 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" uid="uid://cxf1cv3wy8o1e" path="res://assets/characters/basic_character.tscn" id="1_character"]
+[ext_resource type="PackedScene" uid="uid://dyr40tg3j7j6m" path="res://scenes/platforms/dimension_platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/spike.tscn" id="3_spike"]
+[ext_resource type="PackedScene" path="res://scenes/goals/goal.tscn" id="4_goal"]
+
+[sub_resource type="RectangleShape2D" id="rect_g1"]
+size = Vector2(400, 120)
+
+[sub_resource type="RectangleShape2D" id="rect_g2"]
+size = Vector2(200, 120)
+
+[sub_resource type="RectangleShape2D" id="rect_g3"]
+size = Vector2(200, 120)
+
+[node name="GeometryScaleTest" type="Node2D"]
+
+[node name="G1" type="StaticBody2D" parent="."]
+position = Vector2(200, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G1"]
+shape = SubResource("rect_g1")
+
+[node name="Visual" type="Polygon2D" parent="G1"]
+color = Color(0.16, 0.18, 0.24, 1)
+polygon = PackedVector2Array(-200, -60, 200, -60, 200, 60, -200, 60)
+
+[node name="G2" type="StaticBody2D" parent="."]
+position = Vector2(560, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G2"]
+shape = SubResource("rect_g2")
+
+[node name="Visual" type="Polygon2D" parent="G2"]
+color = Color(0.16, 0.18, 0.24, 1)
+polygon = PackedVector2Array(-100, -60, 100, -60, 100, 60, -100, 60)
+
+[node name="G3" type="StaticBody2D" parent="."]
+position = Vector2(800, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="G3"]
+shape = SubResource("rect_g3")
+
+[node name="Visual" type="Polygon2D" parent="G3"]
+color = Color(0.16, 0.18, 0.24, 1)
+polygon = PackedVector2Array(-100, -60, 100, -60, 100, 60, -100, 60)
+
+[node name="P1" parent="." instance=ExtResource("2_platform")]
+position = Vector2(300, -48)
+scale = Vector2(2, 2)
+dimension_type = 1
+
+[node name="P2" parent="." instance=ExtResource("2_platform")]
+position = Vector2(520, -44)
+scale = Vector2(2, 2)
+
+[node name="S1" parent="." instance=ExtResource("3_spike")]
+position = Vector2(240, 0)
+scale = Vector2(2, 2)
+kind = 2
+
+[node name="S2" parent="." instance=ExtResource("3_spike")]
+position = Vector2(600, 0)
+scale = Vector2(2, 2)
+kind = 2
+
+[node name="S3" parent="." instance=ExtResource("3_spike")]
+position = Vector2(760, 0)
+scale = Vector2(2, 2)
+kind = 2
+
+[node name="Goal" parent="." instance=ExtResource("4_goal")]
+position = Vector2(880, -8)
+
+[node name="BasicCharacter" parent="." instance=ExtResource("1_character")]
+position = Vector2(40, -20)
+
+[node name="Camera2D" type="Camera2D" parent="BasicCharacter"]
+limit_left = -16
+limit_top = -220
+limit_right = 916
+limit_bottom = -180
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

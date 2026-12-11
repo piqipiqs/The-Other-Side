@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://sfrhj4eps44p"]
+
+[ext_resource type="Script" uid="uid://dh8pfmpjnemme" path="res://test/test_platform.gd" id="1_driver"]
+[ext_resource type="PackedScene" uid="uid://5kk1ar58dcji" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dyr40tg3j7j6m" path="res://scenes/platforms/dimension_platform.tscn" id="3_platform"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(400, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rip7b"]
+size = Vector2(214, 20)
+
+[node name="PlatformTest" type="Node2D"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(-5, 121)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="BluePlatform" parent="." instance=ExtResource("3_platform")]
+
+[node name="PurplePlatform" parent="." instance=ExtResource("3_platform")]
+position = Vector2(0, 40)
+dimension_type = 1
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, -40)
+
+[node name="TestDriver" type="Node" parent="."]
+script = ExtResource("1_driver")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1, 70)
+shape = SubResource("RectangleShape2D_rip7b")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D"]
+offset_left = -108.0
+offset_top = -10.0
+offset_right = 106.0
+offset_bottom = 10.0

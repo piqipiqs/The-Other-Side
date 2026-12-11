@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://depmne6stele0"]
+
+[ext_resource type="Script" uid="uid://cgebm11t630ax" path="res://test/test_game_flow.gd" id="1_driver"]
+[ext_resource type="PackedScene" uid="uid://br4it1ni0rvhq" path="res://scenes/main/main.tscn" id="2_main"]
+
+[node name="GameFlowTest" type="Node2D"]
+
+[node name="Main" parent="." instance=ExtResource("2_main")]
+
+[node name="TestDriver" type="Node" parent="."]
+script = ExtResource("1_driver")

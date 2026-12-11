@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://te1y64yrpa1i"]
+
+[ext_resource type="Script" uid="uid://jp58oe8faujf" path="res://scripts/goals/goal.gd" id="1_goal"]
+[ext_resource type="Texture2D" uid="uid://jcctku8eyvte" path="res://assets/levels/shared/goal_exit_door_28x36.png" id="2_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(24, 28)
+
+[node name="Goal" type="Area2D"]
+script = ExtResource("1_goal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_detect")
+
+[node name="Door" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(3, -10)
+texture = ExtResource("2_door")
